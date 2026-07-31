@@ -17,7 +17,7 @@ createRoot(document.getElementById("root")).render(
           <App />
         </UserProvider>
       </Router>
-      <ReactQueryDevtools initialIsOpen={false} position="top"/>
+      <ReactQueryDevtools initialIsOpen={false}/>
     </QueryClientProvider>
   </StrictMode>,
 );

@@ -1,8 +1,8 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getErrorMessage } from "../helpers/api";
-import { Login, Logout } from "../utilities/apiFunctions";
+import { Login, Logout, RefreshUser } from "../utilities/apiFunctions";
 import { useUser } from "./useUserContext";
 
 export const useLoginMutation = () => {
@@ -37,6 +37,13 @@ export const useLoginMutation = () => {
 export const useLogoutMutation = () => {
   return useMutation({
     mutationFn: Logout,
-    disabled: true,
+  });
+};
+
+export const useRefreshUserQuery = (token) => {
+  return useQuery({
+    queryKey: ["refresh-user"],
+    queryFn: () => RefreshUser(token),
+    enabled: token ? true : false,
   });
 };
