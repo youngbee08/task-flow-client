@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useUser } from "../../contexts/UserContext";
+import { useUser } from "../../hooks/useUserContext";
 import { FaBell, FaRegFolder } from "react-icons/fa6";
 import { FaRegFileAlt } from "react-icons/fa";
 import { ChevronLeft, LogOut, PanelLeft, Search, SearchX } from "lucide-react";

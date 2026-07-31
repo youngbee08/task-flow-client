@@ -3,7 +3,7 @@ import { FaPen, FaPlus, FaTrash } from "react-icons/fa6";
 import { Link, useParams } from "react-router-dom";
 import { formatSmartDate } from "../../utilities/FormatterUtility";
 import { BsCalendar, BsCalendarX } from "react-icons/bs";
-import { useUser } from "../../contexts/UserContext";
+import { useUser } from "../../hooks/useUserContext";
 import { SlOptionsVertical } from "react-icons/sl";
 import api from "../../helpers/api";
 import { toast } from "sonner";

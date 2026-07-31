@@ -17,17 +17,12 @@ import AuthCarousel from "../../components/carousels/AuthCarousel";
 import assets from "../../assets/assets";
 import { useFormik } from "formik";
 import * as yup from "yup";
-import api from "../../helpers/api";
-import { toast } from "sonner";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { useUser } from "../../contexts/UserContext";
+import { Link } from "react-router-dom";
+import { useLoginMutation } from "../../hooks/useAuthQuery";
 
 function Login() {
-  const navigate = useNavigate();
-  const { login } = useUser();
   const [showPassword, setShowPassword] = useState(false);
-  const [searchParams] = useSearchParams();
-  const returnUrl = searchParams.get("returnUrl");
+  const loginMutation = useLoginMutation();
 
   const slides = [
     {
@@ -68,34 +63,8 @@ function Login() {
     },
     validationSchema,
     enableReinitialize: true,
-    onSubmit: async (values, { setSubmitting }) => {
-      setSubmitting(true);
-      try {
-        const res = await api.post("/auth/login", values);
-        if (res.status === 200) {
-          toast.success("Login successfull");
-          login(res.data.token);
-          setTimeout(() => {
-            const loading = toast.loading("Redirecting to dashboard...");
-            setTimeout(() => {
-              toast.dismiss(loading);
-              navigate(returnUrl || "/dashboard/overview");
-            }, 2000);
-          }, 1500);
-        }
-      } catch (error) {
-        // console.log(error);
-        const errMessage =
-          error.response.data.message || error.message || "Failed to log in";
-        toast.error(errMessage);
-        if (errMessage === "Please verify your account before you login") {
-          console.log(error.response.data.verification_path);
-          
-          navigate(error.response.data.verification_path || "/");
-        }
-      } finally {
-        setSubmitting(false);
-      }
+    onSubmit: (values) => {
+      loginMutation.mutate(values);
     },
   });
 
@@ -200,9 +169,9 @@ function Login() {
             <button
               type="submit"
               className="w-full bg-primary/90 hover:bg-primary cursor-pointer text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-blue-600/30 active:scale-[0.98] transition-all duration-200"
-              disabled={formik.isSubmitting}
+              disabled={loginMutation.isPending}
             >
-              {formik.isSubmitting ? "Logging in..." : "Log In"}
+              {loginMutation.isPending ? "Logging in..." : "Log In"}
             </button>
           </form>
 

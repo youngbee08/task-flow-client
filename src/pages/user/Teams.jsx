@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { RiDeleteBinLine, RiRadioButtonLine } from "react-icons/ri";
 import { toast } from "sonner";
-import { useUser } from "../../contexts/UserContext";
+import { useUser } from "../../hooks/useUserContext";
 import NewTeam from "../../components/modals/NewTeam";
 import api from "../../helpers/api";
 import InviteToTeam from "../../components/modals/InviteToTeam";

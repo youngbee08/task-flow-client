@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AiOutlineSearch } from "react-icons/ai";
 import Dropdown from "../../components/Dropdowm";
-import { useUser } from "../../contexts/UserContext";
+import { useUser } from "../../hooks/useUserContext";
 import { SlOptionsVertical } from "react-icons/sl";
 import { useNavigate } from "react-router-dom";
 import api from "../../helpers/api";

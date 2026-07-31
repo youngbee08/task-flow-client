@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { Plus, Settings, Sparkles } from "lucide-react";
 import navItems from "../../lib/navItems";
-import { useUser } from "../../contexts/UserContext";
+import { useUser } from "../../hooks/useUserContext";
 
 const NEW_FEATURE = {
   title: "Smart Generator",

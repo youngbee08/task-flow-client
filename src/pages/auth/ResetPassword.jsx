@@ -67,7 +67,7 @@ function ResetPassword() {
   useEffect(() => {
     const saved = localStorage.getItem("reset-email");
     if (saved) formik.setFieldValue("email", saved);
-  }, []);
+  }, [formik]);
 
   return (
     <div className="min-h-dvh w-full flex items-center justify-center bg-gradient-to-b from-primary/10 via-white to-white px-4 py-10 font-sans text-slate-800">

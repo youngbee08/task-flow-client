@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import OverviewCard from "../../components/cards/OverviewCard";
 import ProjectCard from "../../components/cards/ProjectCard";
-import { useUser } from "../../contexts/UserContext";
+import { useUser } from "../../hooks/useUserContext";
 import TaskCard from "../../components/cards/TaskCard";
 import { RxValueNone } from "react-icons/rx";
 import { ArrowUpRight } from "lucide-react";

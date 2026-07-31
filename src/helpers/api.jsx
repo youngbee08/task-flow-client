@@ -30,8 +30,20 @@ export const setupInterceptors = (logout) => {
         logout({ redirect: false });
       }
       return Promise.reject(error);
-    }
+    },
   );
 };
+
+export function getErrorMessage(error, fallback = "Something went wrong") {
+  if (axios.isAxiosError(error)) {
+    return error.response?.data?.message || fallback || error.message;
+  }
+
+  if (error instanceof Error) {
+    return error.message || fallback;
+  }
+
+  return fallback;
+}
 
 export default api;

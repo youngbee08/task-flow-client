@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { User, Lock, Users, AlertTriangle } from "lucide-react";
-import { useUser } from "../../contexts/UserContext";
+import { useUser } from "../../hooks/useUserContext";
 import { useFormik } from "formik";
 import {
   PasswordValidationSchema,

@@ -1,5 +1,5 @@
 import React from "react";
-import { useUser } from "../contexts/UserContext";
+import { useUser } from "../hooks/useUserContext";
 
 const ProtectedRoute = ({ children }) => {
   const { isLoggedIn, loading } = useUser();

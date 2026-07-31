@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ProjectCard from "../../components/cards/ProjectCard";
-import { useUser } from "../../contexts/UserContext";
+import { useUser } from "../../hooks/useUserContext";
 import { GiPaperPlane } from "react-icons/gi";
 import { FaCheck } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
